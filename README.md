@@ -43,7 +43,7 @@
 ```yaml
 repos:
   - repo: https://github.com/Freed-Wu/astyle-wheel
-    rev: 3.6.28
+    rev: 3.6.29
     hooks:
       - id: astyle
 ```
