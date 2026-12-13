@@ -48,17 +48,14 @@ build-backend = "scikit_build_core.build"
 
 [tool.cibuildwheel]
 archs = ["all"]
+# https://github.com/pypa/cibuildwheel/issues/2950
+skip = "*-manylinux_i686"
 build = "cp314-*"
 build-frontend = "build[uv]"
 
 [tool.cibuildwheel.environment]
 # error: 'path' is unavailable: introduced in macOS 10.15
 MACOSX_DEPLOYMENT_TARGET = "10.15"
-
-[[tool.cibuildwheel.overrides]]
-select = ["*-macosx_*", "*-win*"]
-# AssertionError: uv not found
-before-all = "pip install uv"
 
 # https://github.com/astral-sh/uv/issues/10260
 [[tool.cibuildwheel.overrides]]

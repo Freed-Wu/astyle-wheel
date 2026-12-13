@@ -25,9 +25,8 @@ set(astyle_dir "${astyle_SOURCE_DIR}/AStyle/src")
 aux_source_directory("${astyle_dir}" sources)
 find_package(Cython MODULE REQUIRED VERSION 3.0)
 include(UseCython)
-# https://github.com/elijahr/python-autopxd2/issues/54
-find_program(autopxd NAMES autopxd REQUIRED)
-execute_process(COMMAND "${autopxd}" "${CMAKE_CURRENT_SOURCE_DIR}/src/astyle/wrap.h" "${CMAKE_CURRENT_BINARY_DIR}/wrap.pxd")
+find_program(headerkit NAMES headerkit REQUIRED)
+execute_process(COMMAND "${headerkit}" "${CMAKE_CURRENT_SOURCE_DIR}/src/astyle/wrap.h" "-o${CMAKE_CURRENT_BINARY_DIR}/wrap.pxd")
 configure_file(src/astyle/binding.pyi src/astyle/binding.py COPYONLY)
 cython_transpile("${CMAKE_BINARY_DIR}/src/astyle/binding.py"
   CYTHON_ARGS "-3I${CMAKE_CURRENT_BINARY_DIR}" LANGUAGE C OUTPUT "${CMAKE_BINARY_DIR}/binding.c")
