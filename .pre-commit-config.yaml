@@ -75,11 +75,11 @@ repos:
         additional_dependencies:
           - markdown-it-texmath
   - repo: https://github.com/perltidy/perltidy
-    rev: "20260826.03"
+    rev: "20260826.04"
     hooks:
       - id: perltidy
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.7
     hooks:
       - id: ruff-check
       - id: ruff-format
