@@ -72,7 +72,9 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         with:
           # body_path: build/CHANGELOG.md
-          files: dist/*
+          files: |
+            dist/*.whl
+            dist/*.tar.gz
       - uses: pypa/gh-action-pypi-publish@release/v1
         if: startsWith(github.ref, 'refs/tags/')
         with:

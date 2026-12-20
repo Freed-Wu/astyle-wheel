@@ -8,10 +8,10 @@ pip install astyle
 astyle --help
 ```
 
-### Alternatives
+## Alternatives
 
 - [clang-format](https://github.com/ssciwr/clang-format-wheel)
 
-### Python Wheels
+## Python Wheels
 
 Refer [wiki](https://github.com/xmake-io/xmake-wheel/wiki).
